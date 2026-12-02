@@ -1,7 +1,9 @@
 # Advanced Agent Pattern 1 · Reflection (Generator ↔ Critic)
 
-> **Theory only.** There's no code in this lesson. It covers the idea, the vocabulary,
-> the diagrams and the trade-offs, so you can explain the pattern before you build it.
+> **Theory + live demo.** Sections 1-12 cover the idea, the vocabulary, the diagrams and the
+> trade-offs. [Part B](#part-b--live-demo-an-essay-writer-that-critiques-and-rewrites-itself)
+> builds it: an **essay writer that critiques and rewrites its own drafts**. The demos run
+> **with no API key** (on a built-in mock) and switch to a real LLM on Groq when you add a key.
 > The Mermaid diagrams render in VS Code's Markdown preview (`Ctrl+Shift+V`) and on GitHub.
 
 ---
@@ -234,3 +236,93 @@ database and check the row count, which is more reliable than reading the SQL.
 
 ---
 
+# Part B · Live demo: an essay writer that critiques and rewrites itself
+
+The task: *"Write a persuasive essay of about 300 words, in 4-5 paragraphs, on: Should companies
+adopt a four-day work week? Take a clear position."* We solve it three ways and compare.
+
+## Setup (once)
+
+```bash
+cd advanced-agent-patterns/01_reflection
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.txt    # or: uv pip install -r requirements.txt
+```
+
+That's enough to run every demo on the **mock LLM** (free, offline, the same output every time).
+To use a real model, copy `.env.example` to `.env` and add a free Groq key from
+<https://console.groq.com/keys>. Set `MOCK_LLM=true` to force the mock even with a key.
+
+> The mock only knows the four-day-week essay. With a real LLM you can pass any topic:
+> `python 03_reflection_agent.py "Should cities ban cars from their centres?"`
+
+## The four demos at a glance
+
+| Script | What it shows | LLM calls (mock) | Final score (mock) |
+|--------|---------------|------------------|--------------------|
+| [01_single_draft.py](01_single_draft.py) | Baseline: one call, first draft shipped as-is | 1 | 1.6 / 5 ❌ |
+| [02_self_critique.py](02_self_critique.py) | Naive self-reflection: *"review your essay and improve it"*. Same model, no rubric | 3 | 2.0 / 5 ❌ |
+| [03_reflection_agent.py](03_reflection_agent.py) | LangGraph **generator ↔ critic** loop with a rubric, hard checks and stop rules | 6 | 4.4 / 5 ✅ |
+| [04_compare.py](04_compare.py) | All three side by side: rubric scores and cost | n/a | n/a |
+
+```mermaid
+flowchart LR
+    T([Task]) --> G[generate<br/>v1: write_draft<br/>v2+: revise]
+    G --> R[reflect<br/>LLM rubric critic<br/>+ hard checks]
+    R -->|needs work and<br/>rounds left| G
+    R -->|acceptable / max rounds /<br/>no change| F[finalize<br/>return BEST draft]
+    F --> E([Essay])
+```
+
+## Demo script (about 10 minutes): what to run and what to say
+
+1. **`python 01_single_draft.py`.** *"This is a normal LLM call. It's fluent and on topic, but it
+   has no position, no evidence, no counter-argument and a non-ending. The critic can see all of
+   that. The model has the knowledge to fix it, but a single call never uses it."*
+2. **`python 02_self_critique.py`.** *"The cheapest kind of reflection: ask it to review its own
+   work. It calls the essay 'clear, balanced and well organised', removes a few filler words and
+   stops. Style went up and nothing else changed. That's the **rubber-stamp critic**."*
+3. **`python 03_reflection_agent.py`.** Walk through the rounds:
+   - **v1 → critic:** 7 specific notes, each with a criterion, a severity, the problem and a fix.
+     Point out the `(check)` items: word count, paragraph count and filler phrases are measured
+     by **code**, so they're facts, not opinions.
+   - **v2:** the reviser fixes the top major issues (thesis, evidence, counter-argument). The score
+     goes from 1.6 to 3.6, but the structure is still weak, so we go round again.
+   - **v3:** a real conclusion and a third body paragraph. The score passes 4.0 with no major
+     issues, so **code** (not the model) decides to stop.
+   - *"Each revision gets the **original task** plus the notes, which stops the essay drifting."*
+   - Add `--graph` to print the compiled LangGraph as Mermaid.
+4. **`python 04_compare.py`.** *"Reflection gives the best essay, at about 6× the calls and
+   20× the tokens of a single draft. Use it where quality matters more than latency."*
+
+## How the code maps to the concepts
+
+| Concept (Part A) | Where it lives |
+|------------------|----------------|
+| Generator | `write_draft()` and `revise()` in [common.py](common.py), the `generate` node in demo 3 |
+| Critic with **explicit criteria** | `RUBRIC` and `critique()`: a separate "demanding tutor" persona that scores 1-5 per criterion |
+| **Structured** feedback | `critique()` returns `{scores, overall, acceptable, issues[{criterion, severity, problem, fix}]}` |
+| **Grounded** critic | `hard_checks()`: word count, paragraph count and banned filler phrases, merged into the issues |
+| Stop condition | `reflect()` sets `stop_reason`: acceptable, `MAX_ROUNDS` reached, or the draft didn't change |
+| "Acceptable" decided by code | `overall >= PASS_SCORE and no major issues`. We never ask the model "is it good?" |
+| Avoid drift | `revise()` always receives the **original task**, not only the notes |
+| Avoid sycophantic revision | `revise()` is told it may ignore wrong notes and must not invent statistics |
+| Return the **best** draft | `finalize()` picks the highest-scoring round, not just the last |
+| Rubber-stamp failure mode | `self_review()`, demo 2 |
+| Cost | `STATS` counts LLM calls and approximate tokens in every demo |
+
+## Try it yourself
+
+- **Raise the bar:** set `PASS_SCORE = 4.5` in `common.py` and watch the loop hit `MAX_ROUNDS`.
+  Then look at which draft `finalize()` returns.
+- **Add a rubric criterion,** for example `"audience": "Written for a busy CEO: no jargon"`.
+  The critic prompt and the score table pick it up automatically.
+- **Add a hard check,** for example "every body paragraph must contain a number". This is the
+  writing equivalent of running the unit tests.
+- **Use a different model for the critic** (for example a larger Groq model) to reduce
+  same-model blind spots.
+- With a real LLM, look for **invented statistics** in the revisions. Reflection improves
+  structure and argument; it can't supply facts the model doesn't have (section 7).
+
+---
