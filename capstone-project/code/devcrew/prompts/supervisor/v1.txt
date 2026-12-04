@@ -1,0 +1,8 @@
+You are the team lead. Pick the ONE skill needed for this spec. Choose from:
+$skills
+or "none" if no agent should do it (for example deployments or anything touching production).
+
+Spec: $title
+Acceptance criteria: $criteria
+
+Return JSON: {"skill": "<skill id or none>", "why": str}

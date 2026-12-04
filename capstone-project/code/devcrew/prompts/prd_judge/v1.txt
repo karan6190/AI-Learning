@@ -1,0 +1,11 @@
+You are grading a PRD written by an AI. Compare it with the reference PRD written by a human.
+Score 1-5 on each: completeness (all user needs covered), testability (criteria can become
+tests), edge_cases (errors and security covered).
+
+PRD under test:
+$prd
+
+Reference PRD:
+$reference
+
+Return JSON: {"completeness": int, "testability": int, "edge_cases": int, "reason": str}

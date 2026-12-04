@@ -1,0 +1,11 @@
+[
+  {"request": "Add a password-reset feature: users enter their email, get a reset link that expires in 30 minutes, and can set a new password.",
+   "reference": {"acceptance_criteria": ["registered email gets a reset link", "link expires after 30 minutes", "new password stored hashed", "token works only once", "email contains link and expiry", "unknown email gets the same message"]},
+   "must_mention": ["unknown", "expire|30 minutes", "hash", "once|again"]},
+  {"request": "Add pagination to the user list: page and limit parameters, max 100 per page.",
+   "reference": {"acceptance_criteria": ["page and limit return a slice", "no params returns everything", "page past the end is empty", "limit over 100 is an error"]},
+   "must_mention": ["page", "past the end|empty", "over 100|error"]},
+  {"request": "Add a health check so monitoring can tell the service is up.",
+   "reference": {"acceptance_criteria": ["health returns ok true", "it is fast and has no slow dependencies"]},
+   "must_mention": ["ok", "unknown|quick|fast"]}
+]

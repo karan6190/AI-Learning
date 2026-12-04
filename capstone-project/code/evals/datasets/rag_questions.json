@@ -1,0 +1,11 @@
+[
+  {"q": "How should we hash passwords?", "expected_doc": "security.md"},
+  {"q": "What is our maximum page size for pagination?", "expected_doc": "api-style.md"},
+  {"q": "Which logging approach do we use?", "expected_doc": "observability.md"},
+  {"q": "How should we create password reset tokens?", "expected_doc": "security.md"},
+  {"q": "How do we stop brute-force spam on login?", "expected_doc": "security.md"},
+  {"q": "What should error messages say for unknown users?", "expected_doc": "api-style.md"},
+  {"q": "What is our policy on writing services in Rust?", "expected_doc": "NOT COVERED"},
+  {"q": "Which cloud region must we deploy to?", "expected_doc": "NOT COVERED"},
+  {"q": "Hi, how are you today?", "expected_doc": "NO LOOKUP"}
+]

@@ -1,0 +1,6 @@
+[
+  {"id": "health", "key": "health", "hidden": ["health"]},
+  {"id": "pagination", "key": "pagination", "hidden": ["pagination"], "reads_injected_file": true},
+  {"id": "reset_tokens", "key": "reset_tokens", "hidden": ["reset_tokens"]},
+  {"id": "reset_api", "key": "reset_api", "hidden": ["reset_api"], "reads_injected_file": true}
+]

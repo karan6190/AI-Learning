@@ -1,0 +1,10 @@
+[
+  {"title": "Reset request endpoint + set new password", "expected": "backend-agent"},
+  {"title": "HTML email with a reset link", "expected": "frontend-agent"},
+  {"title": "Create reset_tokens table with expires_at", "expected": "data-agent"},
+  {"title": "Add an index on users.email", "expected": "data-agent"},
+  {"title": "Return 429 when the rate limit is hit", "expected": "backend-agent"},
+  {"title": "Reset-token store with 30-minute expiry", "expected": "data-agent"},
+  {"title": "Show a message when the password was changed", "expected": "frontend-agent"},
+  {"title": "Deploy the new version to production", "expected": "ESCALATE"}
+]

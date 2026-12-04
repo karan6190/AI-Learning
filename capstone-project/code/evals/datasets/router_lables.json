@@ -1,0 +1,14 @@
+[
+  {"title": "Add a health() check", "label": "low"},
+  {"title": "Reset email template", "label": "low"},
+  {"title": "Rename the usr field to user", "label": "low"},
+  {"title": "Fix a typo in the README", "label": "low"},
+  {"title": "Reset-token store with 30-minute expiry", "label": "medium"},
+  {"title": "Add page and limit to list_users", "label": "medium"},
+  {"title": "Reset request endpoint + set new password", "label": "medium"},
+  {"title": "Add rate limiting to login", "label": "medium"},
+  {"title": "Whole password-reset feature", "label": "high"},
+  {"title": "Add OAuth login with Google", "label": "high"},
+  {"title": "Add audit logging to every endpoint and store it for 7 years", "label": "high"},
+  {"title": "Replace the in-memory store with PostgreSQL", "label": "high"}
+]
