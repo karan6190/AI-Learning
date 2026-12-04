@@ -1,0 +1,16 @@
+{
+  "name": "backend-agent",
+  "description": "Writes and tests Python API functions and endpoints",
+  "url": "http://backend-agent.local",
+  "version": "1.0.0",
+  "protocolVersion": "0.3.0",
+  "capabilities": {"streaming": false, "pushNotifications": false},
+  "defaultInputModes": ["application/json"],
+  "defaultOutputModes": ["application/json"],
+  "skills": [
+    {"id": "python-api", "name": "Python API endpoints", "description": "Request handlers, business logic, rate limits", "tags": ["python", "api"]},
+    {"id": "python-tests", "name": "pytest unit tests", "description": "Unit tests for Python code", "tags": ["testing"]}
+  ],
+  "securitySchemes": {"bearer": {"type": "http", "scheme": "bearer"}},
+  "security": [{"bearer": []}]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "frontend-agent",
+  "description": "Writes user-facing templates: emails, pages, messages",
+  "url": "http://frontend-agent.local",
+  "version": "1.0.0",
+  "protocolVersion": "0.3.0",
+  "capabilities": {"streaming": false, "pushNotifications": false},
+  "defaultInputModes": ["application/json"],
+  "defaultOutputModes": ["application/json"],
+  "skills": [
+    {"id": "email-templates", "name": "Email templates", "description": "Transactional email text and HTML", "tags": ["email", "ui"]},
+    {"id": "ui", "name": "User interface", "description": "Pages and components", "tags": ["ui"]}
+  ],
+  "securitySchemes": {"bearer": {"type": "http", "scheme": "bearer"}},
+  "security": [{"bearer": []}]
+}

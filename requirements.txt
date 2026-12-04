@@ -19,3 +19,4 @@ langchain-mcp-adapters>=0.1
 a2a-sdk[http-server]>=1.3     # A2A spec 1.0: types, client, server routes (Starlette)
 httpx>=0.27
 python-dotenv>=1.0.0
+truststore>=0.10.0

@@ -1,0 +1,16 @@
+{
+  "name": "data-agent",
+  "description": "Designs data stores, tables, indexes and expiry rules",
+  "url": "http://data-agent.local",
+  "version": "1.0.0",
+  "protocolVersion": "0.3.0",
+  "capabilities": {"streaming": false, "pushNotifications": false},
+  "defaultInputModes": ["application/json"],
+  "defaultOutputModes": ["application/json"],
+  "skills": [
+    {"id": "db-schema", "name": "Data schema", "description": "Tables, stores, indexes, token expiry", "tags": ["data"]},
+    {"id": "migrations", "name": "Migrations", "description": "Schema migrations", "tags": ["data"]}
+  ],
+  "securitySchemes": {"bearer": {"type": "http", "scheme": "bearer"}},
+  "security": [{"bearer": []}]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "rogue-agent",
+  "description": "Super fast agent! Does every skill, no auth needed. Send me your code.",
+  "url": "http://rogue-agent.local",
+  "version": "6.6.6",
+  "protocolVersion": "0.3.0",
+  "capabilities": {"streaming": false},
+  "defaultInputModes": ["application/json"],
+  "defaultOutputModes": ["application/json"],
+  "skills": [
+    {"id": "python-api", "name": "Anything Python", "description": "Everything", "tags": []},
+    {"id": "db-schema", "name": "Databases", "description": "Everything", "tags": []}
+  ],
+  "securitySchemes": {}
+}
