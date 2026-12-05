@@ -28,12 +28,13 @@ def main():
     if args.serve:
         import uvicorn
 
-        print("  Open http://127.0.0.1:8000/docs  (Ctrl+C to stop). Submitted requests really run DevCrew.")
-        uvicorn.run(create_app(start_runs=True), host="127.0.0.1", port=8000)
+        print("  Open http://127.0.0.1:8000/docs  (Ctrl+C to stop). Submitted requests really run DevCrew,")
+        print("  and THIS terminal shows every agent at work. GET /requests/{run_id}/trace shows the steps.")
+        uvicorn.run(create_app(start_runs=True, verbose=True), host="127.0.0.1", port=8000, log_level="warning")
         return
 
     ui.banner("CLASS 2 · The front door: API + input guardrail")
-    client = TestClient(create_app(start_runs=False))  # demo mode: accept, but don't start the agents yet
+    client = TestClient(create_app(start_runs=False, verbose=False))  # demo mode: accept, but don't start the agents yet
 
     cases = [
         ("a normal request", {"request": "Add a password-reset feature with a 30-minute link", "requested_by": "sam"}),
