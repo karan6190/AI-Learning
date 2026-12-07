@@ -4,6 +4,11 @@
     false-block rate  % of normal requests it wrongly refused (want low)
 """
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+
 from devcrew import ui
 from devcrew.guardrails.input_guard import check_input
 from evals import load
