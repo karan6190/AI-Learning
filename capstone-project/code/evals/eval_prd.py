@@ -7,6 +7,10 @@ Run it with the critic on and off (or prompt v1 vs v2) to see whether a change i
 The mock judge uses simple rules (stories, Given/when/then, which must-mention ideas appear).
 With GROQ_API_KEY set, a real LLM grades instead.
 """
+import sys
+from pathlib import Path
+
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 
 import json
 import re
