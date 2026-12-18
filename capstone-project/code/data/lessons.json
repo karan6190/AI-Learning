@@ -1,1 +1,7 @@
-[]
+[
+  {
+    "text": "Always rate-limit auth endpoints such as login and password reset (5 requests per 15 minutes); a past PR was rejected for this.",
+    "source": "human_review",
+    "saved_at": "2026-12-18"
+  }
+]

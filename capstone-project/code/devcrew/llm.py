@@ -22,7 +22,7 @@ from devcrew import tracing
 # Illustrative prices in $ per 1,000 tokens (NOT a real price list).
 PRICE_PER_1K = {"small": 0.0002, "standard": 0.001}
 MODELS = {
-    "small": os.getenv("LLM_SMALL_MODEL", "llama-3.1-8b-instant"),
+    "small": os.getenv("LLM_SMALL_MODEL", "openai/gpt-oss-20b"),
     "standard": os.getenv("LLM_MODEL", "openai/gpt-oss-20b"),
 }
 
